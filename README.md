@@ -6,6 +6,8 @@ A small, growing collection of home recipes, built for cooking from a phone prop
 
 The page is a single column with large type: a gallery of cards, then a full-screen cook view with ingredients, then numbered steps. You can search by title or ingredient, and filter by mains, sides, ≤30 minutes, or freezes. Every recipe has its own link (`#slug`), and the screen stays awake while a recipe is open.
 
+The cook view can scale a recipe from ½× to 4×. Ingredient amounts and servings change, and amounts that changed turn the accent color. Amounts with no number in them ("to taste", "pinch") stay as written, and so do the steps, which say they're written for 1×. The chosen scale lasts until the tab closes, so a reload mid-cook keeps it.
+
 ## How it's built
 
 - **Recipes:** `recipes/*.json`, one per recipe. These are the canonical data.
@@ -38,7 +40,7 @@ python3 scripts/build.py && python3 -m http.server -d _site
 }
 ```
 
-- `amount` is a single string ("1½ cups", "pinch"). Sources are too inconsistent to parse into numbers.
+- `amount` is a single string ("1½ cups", "pinch"). Sources are too inconsistent to store as numbers, so scaling multiplies every number it finds in the string instead. Put the unit right after its number ("2 cloves") so it can switch between singular and plural, and prefer fractions to decimals ("⅓ cup", not "0.3 cups"); a decimal is scaled as written, so a rounded one stays rounded.
 - `ingredientGroups` is always an array. An ungrouped list is one group with `label: null`.
 - The slug is the filename, not a field.
 
