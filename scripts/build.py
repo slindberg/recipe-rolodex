@@ -29,7 +29,7 @@ FIELDS = {
     "sourceUrl": STR_OR_NULL,
     "sourceDomain": STR_OR_NULL,
 }
-CATEGORIES = {"Main", "Side"}
+CATEGORIES = {"Main", "Side", "Sauce"}
 DIET_TAGS = {"GF", "Vegan", "Vegetarian", "DF"}
 FREEZES = {"yes", "partial", "no"}
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
