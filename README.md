@@ -4,7 +4,7 @@ A small, growing collection of home recipes, built for cooking from a phone prop
 
 **Site:** https://slindberg.github.io/recipe-rolodex/
 
-The page is a single column with large type: a gallery of cards, then a full-screen cook view with ingredients, then numbered steps. You can search by title or ingredient, and filter by mains, sides, ≤30 minutes, or freezes. Every recipe has its own link (`#slug`), and the screen stays awake while a recipe is open.
+The page is a single column with large type: a gallery of cards, then a full-screen cook view with ingredients, then numbered steps. You can search by title or ingredient, and filter by mains, sides, sauces, ≤30 minutes, or freezes. Every recipe has its own link (`#slug`), and the screen stays awake while a recipe is open.
 
 The cook view can scale a recipe from ¼× to 4×. Ingredient amounts and servings change, and amounts that changed turn the accent color. A cup amount that drops below ¼ cup is shown in tablespoons. Amounts with no number in them ("to taste", "pinch") stay as written, and so do the steps, which say they're written for 1×. The chosen scale lasts until the tab closes, so a reload mid-cook keeps it.
 
@@ -26,7 +26,7 @@ python3 scripts/build.py && python3 -m http.server -d _site
 ```js
 {
   title: string,
-  category: "Main" | "Side",
+  category: "Main" | "Side" | "Sauce",
   prepTime, cookTime, servings,     // strings or null
   dietTags: string[],               // subset of ["GF", "Vegan", "Vegetarian", "DF"]
   ingredientGroups: [

@@ -116,6 +116,7 @@ let RECIPES = [];
 const FILTERS = [
   { id:"main",   label:"Mains",   test:r => r.category === "Main" },
   { id:"side",   label:"Sides",   test:r => r.category === "Side" },
+  { id:"sauce",  label:"Sauces",  test:r => r.category === "Sauce" },
   { id:"quick",  label:"≤30 min", test:r => mins(r) !== null && mins(r) <= 30 },
   { id:"freeze", label:"Freezes", test:r => r.freezes === "yes" || r.freezes === "partial" },
 ];
