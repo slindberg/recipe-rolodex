@@ -69,9 +69,15 @@ input[type=search]:focus { outline:2px solid var(--accent); outline-offset:-1px;
   border-bottom:1px dotted var(--line); font-size:.98rem; }
 .ing .amt { color:var(--muted); font-weight:600; text-align:right; flex:0 0 auto; max-width:55%; }
 .ing .amt.scaled { color:var(--accent); }
-.scale { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 10px; }
-.scale .lbl { font-size:.8rem; color:var(--muted); margin-right:2px; }
-.scale .f { font-size:.85rem; padding:6px 0; min-width:44px; text-align:center; }
+.scale { display:flex; margin:0 0 12px; overflow:hidden; background:var(--surface);
+  border:1px solid var(--line); border-radius:999px; }
+.scale button { flex:1; font:inherit; font-size:.9rem; padding:9px 0; cursor:pointer;
+  background:none; border:0; color:var(--muted); }
+.scale button + button { border-left:1px solid var(--line); }
+.scale button:first-child { border-radius:999px 0 0 999px; }
+.scale button:last-child { border-radius:0 999px 999px 0; }
+.scale button.on { background:var(--accent); color:var(--on-accent); }
+.scale button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
 .scalenote { font-size:.85rem; color:var(--muted); font-style:italic; margin:-4px 0 12px; }
 ol.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
 ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 40px; font-size:1.02rem; line-height:1.55; }
@@ -149,18 +155,19 @@ function badges(r) {
 
 /* Scaling. Amounts are free text ("1½ cups", "½–1 tsp", "to taste"), so every number in the string is
    scaled where it stands, and a unit right after a number is made singular or plural to match it.
-   Text without a number is left alone. */
-const SCALES = [[0.5, "½×"], [1, "1×"], [1.5, "1½×"], [2, "2×"], [3, "3×"], [4, "4×"]];
+   Cup amounts that end up under ¼ cup switch to tablespoons. Text without a number is left alone. */
+const SCALES = [[0.25, "¼×"], [0.5, "½×"], [1, "1×"], [1.5, "1½×"], [2, "2×"], [3, "3×"], [4, "4×"]];
 const FRAC = { "½":1/2, "⅓":1/3, "⅔":2/3, "¼":1/4, "¾":3/4, "⅕":1/5, "⅖":2/5, "⅗":3/5, "⅘":4/5,
   "⅙":1/6, "⅚":5/6, "⅛":1/8, "⅜":3/8, "⅝":5/8, "⅞":7/8 };
 const NICE = [[0, ""], [1/8, "⅛"], [1/6, "⅙"], [1/4, "¼"], [1/3, "⅓"], [3/8, "⅜"], [1/2, "½"], [5/8, "⅝"],
   [2/3, "⅔"], [3/4, "¾"], [5/6, "⅚"], [7/8, "⅞"], [1, ""]];
-const QTY = new RegExp(
+const NUM =
   "(?:(\\d+)\\s+(\\d+)/(\\d+)" +                                // 1 1/2
   "|(\\d+)/(\\d+)" +                                            // 1/2
   "|(?:(\\d+)\\s?)?([" + Object.keys(FRAC).join("") + "])" +   // 1½, 1 ½, ½
-  "|(\\d+(?:\\.\\d+)?))" +                                      // 2, 1.5
-  "(\\s*)([a-z]+)?", "g");                                      // then the word after it, if any
+  "|(\\d+(?:\\.\\d+)?))";                                       // 2, 1.5
+const QTY = new RegExp(NUM + "(\\s*)([a-z]+)?", "g");           // a number, then the word after it, if any
+const CUPS = new RegExp(NUM + "(?:(\\s*(?:[–-]|to)\\s*)" + NUM + ")?\\s*cups?\\b", "g");  // ¼ cup, ⅓–½ cup, ⅓ to ½ cup
 const PLURAL = {};
 for (const w of ("cup clove block can teaspoon tablespoon pound ounce slice sprig stalk head piece handful " +
   "quart pint liter litre gallon package packet jar bag crown ear stick sheet scoop drop knob carton bottle " +
@@ -186,9 +193,18 @@ function fmtQty(v) {
   const text = (whole || !best[1] ? String(whole) : "") + best[1];
   return [text, whole + (best[0] === 1 ? 0 : best[0])];
 }
+// Restates a cup amount in tablespoons, not yet scaled, when scaling by k would leave it under ¼ cup.
+// A range switches as a whole when its low end does.
+function cupsToTbsp(s, k) {
+  return s.replace(CUPS, (...m) => {
+    const lo = parseQty(m), hi = m[9] ? parseQty(m.slice(9)) : null;
+    if (!(lo > 0 && lo * k < 0.25)) return m[0];
+    return lo * 16 + (hi === null ? "" : m[9] + hi * 16) + " tbsp";
+  });
+}
 function scaleText(s, k) {
   if (!s || k === 1) return s;
-  return s.replace(QTY, (...m) => {
+  return cupsToTbsp(s, k).replace(QTY, (...m) => {
     const v = parseQty(m) * k;
     if (!isFinite(v)) return m[0];
     const [text, shown] = fmtQty(v);
@@ -270,9 +286,8 @@ function renderRecipe(r) {
   const scaleRow = el("div", "scale");
   scaleRow.setAttribute("role", "group");
   scaleRow.setAttribute("aria-label", "Scale the ingredients");
-  scaleRow.appendChild(el("span", "lbl", "Scale"));
   const scaleBtns = SCALES.map(([k, label]) => {
-    const b = el("button", "f", label);
+    const b = el("button", null, label);
     b.onclick = () => { setScale(r.slug, k); apply(k); };
     scaleRow.appendChild(b);
     return [k, b];
