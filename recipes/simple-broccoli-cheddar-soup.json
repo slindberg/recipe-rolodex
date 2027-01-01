@@ -1,0 +1,62 @@
+{
+  "title": "Simple Broccoli Cheddar Soup",
+  "category": "Main",
+  "prepTime": "15 min",
+  "cookTime": "40 min",
+  "servings": "4",
+  "proteinTotal": 104,
+  "dietTags": [
+    "GF"
+  ],
+  "ingredientGroups": [
+    {
+      "label": null,
+      "items": [
+        {
+          "name": "olive oil (optional, for browning the onion)",
+          "amount": "1 tbsp"
+        },
+        {
+          "name": "yellow onion, chopped",
+          "amount": "1 medium"
+        },
+        {
+          "name": "chicken bone broth, frozen (or water plus GF vegetable bouillon)",
+          "amount": "3 cups"
+        },
+        {
+          "name": "potatoes, cut into ¾-inch chunks",
+          "amount": "2 medium (about 12 oz)"
+        },
+        {
+          "name": "carrots, sliced",
+          "amount": "2 medium"
+        },
+        {
+          "name": "broccoli, chopped, tender stems included",
+          "amount": "1 lb"
+        },
+        {
+          "name": "cheddar, shredded",
+          "amount": "8 oz (about 2 cups)"
+        },
+        {
+          "name": "salt and black pepper",
+          "amount": "to taste"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "If there's time, heat the oil in a large pot over medium heat and cook the onion until soft and browned, 10–15 minutes. Otherwise, add it raw in the next step.",
+    "Add the broth, potatoes, carrots, and onion. Cover and bring to a boil, melting the broth if it's frozen. Simmer for 8 minutes.",
+    "Add the broccoli, cover, and simmer until all the vegetables are very tender, about 20 minutes.",
+    "Take the pot off the heat. Pulse with an immersion blender until the vegetables are in small chunks.",
+    "Stir in the cheddar a handful at a time until melted. Season with salt and pepper."
+  ],
+  "notes": "Browning the onion adds about 10 minutes and more flavor. Add a splash of water or broth if it's too thick. Use vegetable bouillon for a vegetarian version. Protein is about 26g per serving: cheddar ~14g, bone broth ~7g, vegetables ~5g. With bouillon, it's about 19g.",
+  "freezes": "yes",
+  "freezeNote": "Freeze the finished soup, cheese included.",
+  "sourceUrl": null,
+  "sourceDomain": null
+}
