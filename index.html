@@ -139,6 +139,10 @@ function proteinOf(r) {
   const m = /~?(\d+)\s*g\b/.exec(r.notes || "");
   return m ? "~" + m[1] + "g protein" : null;
 }
+// Scaling changes how many servings there are, not what's in each, so only the total follows the scale.
+function proteinTotal(r, k) {
+  return r.proteinTotal ? "~" + Math.round(r.proteinTotal * k) + "g in total" : null;
+}
 function freezeLabel(r) {
   return r.freezes === "yes" ? "freezes" : r.freezes === "partial" ? "freezes in part" : "doesn't freeze";
 }
@@ -329,6 +333,8 @@ function renderRecipe(r) {
     if (r.servings) bits.push("serves " + scaleText(r.servings, k));
     const p = proteinOf(r);
     if (p) bits.push(p);
+    const total = proteinTotal(r, k);
+    if (total) bits.push(total);
     meta.textContent = bits.join(" · ");
     for (const [bk, b] of scaleBtns) {
       b.classList.toggle("on", bk === k);
