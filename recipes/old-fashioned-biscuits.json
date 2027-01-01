@@ -1,0 +1,52 @@
+{
+  "title": "Old-Fashioned Biscuits",
+  "category": "Side",
+  "prepTime": "10 min",
+  "cookTime": "15–20 min",
+  "servings": "6",
+  "proteinTotal": 34,
+  "dietTags": [
+    "Vegetarian"
+  ],
+  "ingredientGroups": [
+    {
+      "label": null,
+      "items": [
+        {
+          "name": "all-purpose flour, plus a little for the counter",
+          "amount": "2 cups"
+        },
+        {
+          "name": "baking powder",
+          "amount": "1 tbsp"
+        },
+        {
+          "name": "salt",
+          "amount": "1 tsp"
+        },
+        {
+          "name": "frozen butter",
+          "amount": "⅓ cup"
+        },
+        {
+          "name": "cold milk",
+          "amount": "1 cup"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Heat the oven to 425°F. Line a baking sheet with parchment, or leave it bare and ungreased.",
+    "Stir the flour, baking powder, and salt together in a large bowl.",
+    "Grate the frozen butter on a cheese grater and stir it into the flour.",
+    "Pour in the milk gradually, stirring, and stop as soon as the dough comes together.",
+    "Tip the dough onto a lightly floured counter and gather it into a ball.",
+    "Press and shape the dough into a rectangle about 1 inch thick, with sides in a 2:3 ratio. Cut it in half lengthwise and in thirds crosswise to make 6 equal squares.",
+    "Set the biscuits on the baking sheet and bake for 15–20 minutes, until the tops are golden brown."
+  ],
+  "notes": "Cold fat makes the layers: keep the butter in the freezer until it's time to grate it, and handle the dough as little as possible. If the dough gets warm, chill the cut biscuits for 15–30 minutes before baking. About 6g protein per biscuit: flour ~4.3g, milk ~1.3g.",
+  "freezes": "yes",
+  "freezeNote": "Freeze the cut, unbaked biscuits on a tray until solid, then bag them. Bake from frozen, adding a couple of minutes. Baked biscuits freeze too; reheat at 350°F for about 10 minutes.",
+  "sourceUrl": "https://thestayathomechef.com/old-fashioned-biscuits/",
+  "sourceDomain": "thestayathomechef.com"
+}
