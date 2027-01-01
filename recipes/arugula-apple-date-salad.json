@@ -1,10 +1,10 @@
 {
-  "title": "Arugula, Apple + Date Salad",
-  "category": "Main",
-  "prepTime": null,
+  "title": "Arugula, Apple, & Date Salad",
+  "category": "Side",
+  "prepTime": "15 min",
   "cookTime": null,
   "servings": "2",
-  "proteinTotal": null,
+  "proteinTotal": 18,
   "dietTags": [
     "GF",
     "Vegetarian"
@@ -14,28 +14,32 @@
       "label": "Dressing",
       "items": [
         {
-          "name": "dates, chopped",
-          "amount": "to taste"
+          "name": "medjool dates, chopped",
+          "amount": "3"
         },
         {
           "name": "shallot, minced",
-          "amount": "to taste"
+          "amount": "1 small"
         },
         {
           "name": "lemon juice",
-          "amount": "to taste"
+          "amount": "2 tbsp"
         },
         {
           "name": "parmesan, grated",
-          "amount": "to taste"
+          "amount": "¼ cup"
         },
         {
           "name": "olive oil",
-          "amount": "to taste"
+          "amount": "2 tbsp"
         },
         {
-          "name": "salt and black pepper",
-          "amount": "to taste"
+          "name": "salt",
+          "amount": "¼ tsp"
+        },
+        {
+          "name": "black pepper",
+          "amount": "¼ tsp"
         }
       ]
     },
@@ -44,23 +48,23 @@
       "items": [
         {
           "name": "arugula, chopped",
-          "amount": "lots — the base"
+          "amount": "3 cups"
         },
         {
           "name": "green cabbage, shredded",
-          "amount": "a little"
+          "amount": "½ cup"
         },
         {
           "name": "apple, sliced",
-          "amount": "1 whole"
+          "amount": "1"
         },
         {
           "name": "salted roasted pistachios, chopped",
-          "amount": "to taste"
+          "amount": "2–3 tbsp"
         },
         {
-          "name": "parmesan, grated",
-          "amount": "more, to finish"
+          "name": "parmesan, grated, to finish",
+          "amount": "2 tbsp"
         }
       ]
     }
@@ -70,7 +74,7 @@
     "Add the arugula, cabbage, sliced apple, and chopped pistachios. Toss to coat.",
     "Finish with more parmesan on top."
   ],
-  "notes": "The core is shallot, lemon juice, and parmesan; keep those three and the rest flexes. Apple can be pear. Walnuts, hazelnuts, or pumpkin seeds work in place of the pistachios; salted and roasted are best. Arugula is the preferred base. Add cabbage or kale alongside it, or use them instead when there's no arugula (the original was mostly cabbage). The source gives no quantities. There's almost no protein in it, so serve it under something that has some, like the Crispy Sheet Pan Shredded Tofu Topping.",
+  "notes": "The core is shallot, lemon juice, and parmesan; keep those three and the rest flexes. Apple can be pear. Walnuts, hazelnuts, or pumpkin seeds work in place of the pistachios; salted and roasted are best. Arugula is the preferred base. Add cabbage or kale alongside it, or use them instead when there's no arugula (the original was mostly cabbage). The source gives no quantities, so these amounts are an untested starting point; taste the dressing and adjust the lemon and salt before adding the greens. About 9g protein per serving: parmesan ~5g, pistachios ~2g, everything else ~2g. Serve it beside a protein-rich main, or under the Crispy Sheet Pan Shredded Tofu Topping.",
   "freezes": "no",
   "freezeNote": "Raw arugula, cabbage, and apple don't freeze. Dress only what gets eaten.",
   "sourceUrl": "https://www.instagram.com/p/DdzcTaASoAV/",
