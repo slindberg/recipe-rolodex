@@ -3,6 +3,7 @@
 
   _site/index.html    the Rolodex page
   _site/recipes.json  every recipe in one file, sorted by title, each with its slug
+  _site/fonts/        the web font and its license
 
 Run from the repo root: python3 scripts/build.py
 Exits non-zero, naming the file and field, on any recipe that breaks the schema in README.md.
@@ -106,6 +107,7 @@ def main():
     shutil.rmtree(SITE, ignore_errors=True)
     SITE.mkdir()
     shutil.copy(ROOT / "index.html", SITE / "index.html")
+    shutil.copytree(ROOT / "fonts", SITE / "fonts")
     (SITE / "recipes.json").write_text(json.dumps(recipes, ensure_ascii=False, separators=(",", ":")))
     print(f"built {len(recipes)} recipes into {SITE.relative_to(ROOT)}/")
 

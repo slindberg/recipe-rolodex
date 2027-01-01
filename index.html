@@ -5,99 +5,198 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recipe Rolodex</title>
 <meta name="description" content="A small, growing collection of home recipes, written for cooking from a phone.">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Single column, large type: a gallery of cards, then a full-screen cook view. Built for a phone propped by the stove. */
+/* Hanken Grotesk, SIL Open Font License (fonts/OFL.txt). The second file adds the fractions and ≤ that the first lacks. */
+@font-face { font-family:"Hanken Grotesk"; font-weight:400 700; font-display:swap;
+  src:url(fonts/hanken-grotesk-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family:"Hanken Grotesk"; font-weight:400 700; font-display:swap;
+  src:url(fonts/hanken-grotesk-fractions.woff2) format("woff2"); unicode-range:U+2153-215E, U+2264; }
 :root {
   color-scheme: light;
-  --bg:#FBF7F1; --surface:#FFFFFF; --ink:#2B2722; --muted:#857C71; --line:#E8E0D4;
-  --accent:#B5562A; --on-accent:#FFFFFF; --tag:#EFE7D9;
-  --display: Georgia, "Times New Roman", serif;
-  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Three colors on a neutral canvas. On the list they name the categories: plum mains, teal sides, ochre sauces. On a
+     recipe, plum is the structure (band, headings, step numbers, links), teal is the ingredients, and ochre is the notes.
+     Pills and outlines are for things you can tap; plain boxes are for reading. */
+  --stone:#E6E8E4; --slate:#2C383D;
+  --plum:#6E4C5E; --teal:#35686B; --ochre:#83601C;
+  --bg:var(--stone); --ink:var(--slate); --accent:var(--plum); --on-color:#FFFFFF; --on-accent:var(--on-color);
+  --surface:color-mix(in srgb, var(--stone) 35%, white);
+  --muted:color-mix(in srgb, var(--slate) 76%, var(--stone));
+  --line:color-mix(in srgb, var(--slate) 18%, var(--stone));
+  --tint:white;
+  --band:var(--plum); --on-band:#FFFFFF; --on-band-muted:#EADFE5; --band-shadow:#3A2230;
+  --ink-strong:#0B1114;  /* scaled amounts: a small step up from --ink */
+  /* the only text sizes and corners in use */
+  --t-sm:.875rem; --t-md:1rem; --t-lg:1.125rem; --t-xl:1.25rem; --t-2xl:1.5rem; --t-3xl:1.8rem;
+  --r-control:8px; --r-box:12px; --r-pill:999px;
+  --font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg:#1D1A17; --surface:#262220; --ink:#EDE6DC; --muted:#A69C90; --line:#3A3430;
-    --accent:#E08A5E; --on-accent:#1D1A17; --tag:#332D29;
+    --stone:#DDE0DB; --slate:#1E272B;
+    --plum:#C9A5B7; --teal:#8FBDBD; --ochre:#D3B277;
+    --bg:var(--slate); --ink:var(--stone); --on-color:var(--slate);
+    --surface:color-mix(in srgb, var(--stone) 7%, var(--slate));
+    --muted:color-mix(in srgb, var(--stone) 68%, var(--slate));
+    --line:color-mix(in srgb, var(--stone) 20%, var(--slate));
+    --tint:var(--slate);
+    --band:#553A49; --band-shadow:#2A1822;
+    --ink-strong:#FFFFFF;
   }
 }
+.plum { --accent:var(--plum); }
+.teal, .scale, .grp, .ing { --accent:var(--teal); }
+.ochre, .note { --accent:var(--ochre); }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body);
-  font-size:16px; line-height:1.5; }
-.wrap { max-width:640px; margin:0 auto; padding:18px 16px 60px;
-  padding-top:calc(18px + env(safe-area-inset-top, 0px)); }
+html { background:var(--band); }  /* shows when scrolling past the top, so the band has no gap above it */
+body { margin:0; min-height:100vh; box-shadow:0 0 0 2px var(--bg); background:var(--bg); color:var(--ink); font-family:var(--font);
+  font-size:var(--t-md); line-height:1.5; }
+.wrap { max-width:640px; margin:0 auto; padding:0 16px 60px; }
 [hidden] { display:none !important; }
 a { color:var(--accent); }
 
-h1 { font-family:var(--display); font-weight:400; font-size:1.7rem; margin:0 0 2px; }
-.sub { color:var(--muted); font-size:.85rem; margin:0 0 14px; }
+h1 { font-weight:700; font-size:var(--t-3xl); line-height:1.2; letter-spacing:-.02em; margin:0; }
+
+/* heading band: the shadow carries its color past both edges of the window. On the list it ends behind the
+   middle of the search box; on a recipe it holds the title. */
+.band { background:var(--band); color:var(--on-band); padding:26px max(16px, calc(50% - 304px)) 12px;
+  padding-top:calc(26px + env(safe-area-inset-top, 0px));
+  box-shadow:0 0 0 100vmax var(--band); clip-path:inset(0 -100vmax 1px); }
 
 .bar { position:sticky; top:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg);
   padding:10px 0; border-bottom:1px solid var(--line); margin-bottom:14px; }
-input[type=search] { width:100%; font:inherit; font-size:1rem; padding:10px 12px;
-  border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
-input[type=search]:focus { outline:2px solid var(--accent); outline-offset:-1px; }
-.filters { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
-.f { font:inherit; font-size:.8rem; padding:5px 11px; border-radius:999px; cursor:pointer;
-  border:1px solid var(--line); background:var(--surface); color:var(--muted); }
-.f.on { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
-.count { font-size:.78rem; color:var(--muted); margin-top:8px; }
+/* the last strip of the band belongs to the bar, so it stays behind the search box when the bar sticks */
+.bar::before { content:""; position:absolute; z-index:-1; left:0; right:0; height:34px;
+  top:calc(-2px - env(safe-area-inset-top, 0px)); padding-top:env(safe-area-inset-top, 0px); box-sizing:content-box;
+  background:var(--band); box-shadow:0 0 0 100vmax var(--band); clip-path:inset(0 -100vmax); }
+input[type=search] { display:block; width:100%; height:44px; font:inherit; padding:10px 12px;
+  border:1px solid var(--line); border-radius:var(--r-control); background:var(--surface); color:var(--ink); }
+input[type=search]::placeholder { color:var(--muted); opacity:1; }
+input[type=search]:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+.filters { display:flex; flex-wrap:wrap; gap:8px 6px; margin-top:12px; }
+.f { --accent:var(--ink); --on-accent:var(--bg); position:relative; height:36px; font:inherit; font-size:var(--t-sm); padding:0 9px;
+  border-radius:var(--r-pill); cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--muted); }
+.f::after { content:""; position:absolute; inset:-5px -3px; }  /* a 44px tap target around a 36px pill */
+.f.plum { --accent:var(--plum); } .f.teal { --accent:var(--teal); } .f.ochre { --accent:var(--ochre); }
+.f.plum, .f.teal, .f.ochre { --on-accent:var(--on-color); border-color:var(--accent); color:var(--accent); }
+.f.on, .f.on.plum, .f.on.teal, .f.on.ochre { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.count { font-size:var(--t-sm); color:var(--muted); margin-top:9px; }
 
 /* gallery */
 .card { display:block; width:100%; text-align:left; font:inherit; cursor:pointer; color:inherit;
-  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-box);
   padding:14px 15px; margin-bottom:10px; text-decoration:none; }
 .card:hover { border-color:var(--muted); }
 .card:focus-visible, .back:focus-visible, .f:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.card h2 { font-family:var(--display); font-weight:400; font-size:1.18rem; margin:0 0 6px; line-height:1.3; }
-.meta { font-size:.83rem; color:var(--muted); }
-.badges { display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; }
-.b { font-size:.7rem; padding:2px 8px; border-radius:999px; border:1px solid var(--line);
-  color:var(--muted); letter-spacing:.02em; }
-.b.cat { border-color:var(--accent); color:var(--accent); }
+.card h2 { font-weight:600; font-size:var(--t-lg); letter-spacing:-.01em; margin:0 0 4px; line-height:1.3; }
+/* each fact carries the dot before it; the one that starts a line falls in the clipped left margin */
+.meta { display:flex; flex-wrap:wrap; margin-left:-14px; clip-path:inset(0 0 0 14px); font-size:var(--t-sm); color:var(--muted); }
+.meta span { position:relative; padding-left:14px; }
+.meta span + span::before { content:"·"; position:absolute; left:5px; }
+.cat { font-weight:600; color:var(--accent); }
+.cat::before { content:""; display:inline-block; width:.6em; height:.6em; margin-right:.4em; border-radius:50%; background:var(--accent); }
 
 /* cook view */
-.back { font:inherit; font-size:.9rem; background:none; border:none; color:var(--accent);
-  cursor:pointer; padding:6px 0; margin-bottom:6px; }
-.detail h2 { font-family:var(--display); font-weight:400; font-size:1.6rem; margin:0 0 8px; line-height:1.25;
+/* a 44px tap target around a 24px arrow; the negative margins keep it from adding height or indenting the arrow */
+.back { flex:none; display:grid; place-items:center; width:44px; height:44px; margin:-7px 0 -7px -11px; padding:0;
+  background:none; border:none; border-radius:50%; color:inherit; cursor:pointer; }
+.titlerow { display:flex; align-items:flex-start; margin-bottom:6px; }
+.detail h2 { font-weight:700; font-size:var(--t-2xl); letter-spacing:-.02em; margin:0 0 8px; line-height:1.25;
   text-wrap:balance; }
-.dmeta { font-size:.88rem; color:var(--muted); margin-bottom:12px; }
-.sec { font-family:var(--display); font-size:.75rem; text-transform:uppercase; letter-spacing:.12em;
-  color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:5px; margin:26px 0 12px; }
-.grp { font-family:var(--display); font-style:italic; font-size:.85rem; color:var(--accent); margin:14px 0 6px; }
-.ing { display:flex; justify-content:space-between; gap:14px; padding:7px 0;
-  border-bottom:1px dotted var(--line); font-size:.98rem; }
-.ing .amt { color:var(--muted); font-weight:600; text-align:right; flex:0 0 auto; max-width:55%; }
-.ing .amt.scaled { color:var(--accent); }
-.scale { display:flex; margin:0 0 12px; overflow:hidden; background:var(--surface);
-  border:1px solid var(--line); border-radius:999px; }
-.scale button { flex:1; font:inherit; font-size:.9rem; padding:9px 0; cursor:pointer;
+.sec { font-size:var(--t-xl); line-height:1.3; font-weight:700; color:var(--accent);
+  border-bottom:2px solid color-mix(in srgb, var(--accent) 45%, var(--bg)); padding-bottom:6px; margin:28px 0 12px; }
+.group, .note { background:var(--surface); border-radius:var(--r-box); padding:6px 14px; margin-bottom:12px; }
+.grp { font-weight:600; font-size:var(--t-lg); line-height:1.3; color:var(--accent); padding:8px 0 4px; }
+.group .ing:last-child { border-bottom:0; }
+.ing { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0;
+  border-bottom:1px dotted var(--line); font-size:var(--t-lg); line-height:1.4; }
+.ing .amt { color:var(--ink); background:color-mix(in srgb, var(--accent) 32%, var(--bg));
+  padding:2px 9px; border-radius:var(--r-control); text-align:right; flex:0 0 auto; max-width:55%; }
+.ing .amt.scaled { color:var(--ink-strong); }
+/* straddles the bottom edge of the band, like the search box on the list */
+.scale { position:relative; display:flex; height:44px; margin:-23px 0 0; overflow:hidden; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--r-pill); }
+.scale button { flex:1; font:inherit; padding:0; cursor:pointer;
   background:none; border:0; color:var(--muted); }
 .scale button + button { border-left:1px solid var(--line); }
-.scale button:first-child { border-radius:999px 0 0 999px; }
-.scale button:last-child { border-radius:0 999px 999px 0; }
+.scale button:first-child { border-radius:var(--r-pill) 0 0 var(--r-pill); }
+.scale button:last-child { border-radius:0 var(--r-pill) var(--r-pill) 0; }
 .scale button.on { background:var(--accent); color:var(--on-accent); }
 .scale button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
-.scalenote { font-size:.85rem; color:var(--muted); font-style:italic; margin:-4px 0 12px; }
+.scalenote { font-size:var(--t-md); color:var(--muted); margin:-4px 0 12px; }
 ol.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
-ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 40px; font-size:1.02rem; line-height:1.55; }
+ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 40px; font-size:var(--t-lg); line-height:1.5; }
 ol.steps li::before { content:counter(s); position:absolute; left:0; top:1px; width:26px; height:26px;
-  border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:.8rem; font-weight:600;
+  border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:var(--t-sm); font-weight:600;
   display:flex; align-items:center; justify-content:center; }
-.note { background:var(--tag); border-left:3px solid var(--accent); border-radius:0 8px 8px 0;
-  padding:12px 14px; font-size:.92rem; margin-top:10px; }
-.src { margin-top:26px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem;
+.note { background:color-mix(in srgb, var(--accent) 16%, var(--tint)); padding:12px 14px; }
+.src { margin-top:26px; padding-top:12px; border-top:1px solid var(--line); font-size:var(--t-sm);
   color:var(--muted); overflow-wrap:anywhere; }
-.empty { color:var(--muted); font-style:italic; padding:16px 0; }
+
+/* recipe page band */
+.detail .band { padding:calc(18px + env(safe-area-inset-top, 0px)) 0 39px; }
+.titlerow h2 { margin:0; min-width:0; }
+.band h1, .band h2 { text-shadow:2px 2px 0 var(--band-shadow); }
+#band { display:flex; align-items:center; gap:12px; }
+.logo { flex:none; margin:-7px 0; filter:drop-shadow(2px 2px 0 var(--band-shadow)); }
+.band .back:focus-visible { outline-color:var(--on-band); outline-offset:-4px; }
+/* lined up with the title, which starts after the arrow */
+.band .meta { color:var(--on-band-muted); margin-left:19px; }
+.band .cat { color:var(--on-band); }
+.band .cat.plum { --accent:#C9A5B7; } .band .cat.teal { --accent:#8FBDBD; } .band .cat.ochre { --accent:#D3B277; }
+.note p { margin:0; }
+.note p + p { margin-top:10px; }
+.empty { color:var(--muted); padding:16px 0; }
+.empty p { margin:0 0 12px; }
+.empty .f { padding:0 14px; }
 </style>
 </head>
 <body>
+<header id="band" class="band">
+  <!-- a rotary card file at an angle, in white and tints of the band's plum: cards fanned around an axle, one
+       standing open, on a stand with a knob. The mask cuts real gaps between the pieces, so the shadow falls through
+       them as it does between the title's letters. -->
+  <svg class="logo" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+    <mask id="wheel">
+      <g fill="#fff" stroke="#000" stroke-width="0.8" stroke-linejoin="round">
+        <path d="M39.8 40.1L19.7 33.9L6.6 38L26.7 44.2z"/>
+        <path d="M34.7 23.6L16.5 18L26.9 11.1L45 16.7z"/>
+        <path d="M34.2 22.5L16 16.9L24.2 5.1L42.4 10.7z"/>
+        <path d="M33.3 21.9L15.2 16.3L19.7 1.8L37.8 7.4z"/>
+        <path d="M30.7 28.3L12.6 22.7L5.8 36L24 41.6z"/>
+        <path d="M32.3 21.9L14.1 16.3L14.1 1.9L32.3 7.5z"/>
+        <path fill="none" stroke-width="1.1" stroke-linecap="round" d="M16.7 6L29.7 10"/>
+        <path fill="none" stroke-width="1.1" stroke-linecap="round" d="M16.7 9L29.7 13"/>
+        <path fill="none" stroke-width="1.1" stroke-linecap="round" d="M16.7 12L23.4 14.1"/>
+        <path d="M30.1 27.4L12 21.8L2.5 31.5L20.6 37.1z"/>
+        <path d="M29.8 26.3L11.7 20.7L1 25.2L19.1 30.8z"/>
+        <path d="M35.3 22.1L31.2 23.4L26.7 44.2L39.8 40.1z"/>
+        <path d="M30.5 26.4L30.5 25.5L30.7 24.7L31.1 23.8L31.5 23.1L32 22.5L32.6 22L33.3 21.8L33.9 21.7L34.5 21.7L36.5 22.4L37.1 22.7L37.5 23.1L37.8 23.7L38 24.5L38.1 25.3L38 26.2L37.8 27L37.5 27.8L37.1 28.6L36.5 29.2L35.9 29.6L35.3 29.9L34.7 30L34.1 29.9L32 29.3L31.5 29L31.1 28.5L30.7 27.9L30.5 27.2z"/>
+        <path stroke="none" d="M35.3 22.4L34.7 22.7L34.1 23.1L33.6 23.7L33.1 24.5L32.8 25.3L32.6 26.2L32.5 27L32.6 27.8L32.8 28.6L33.1 29.2L33.6 29.6L34.1 29.9L34.7 30L35.3 29.9L35.9 29.6L36.5 29.2L37.1 28.6L37.5 27.8L37.8 27L38 26.2L38.1 25.3L38 24.5L37.8 23.7L37.5 23.1L37.1 22.7L36.5 22.4L35.9 22.3z"/>
+      </g>
+    </mask>
+    <g mask="url(#wheel)">
+        <path fill="#A88A9A" d="M39.8 40.1L19.7 33.9L6.6 38L26.7 44.2z"/>
+        <path fill="#A88A9A" d="M34.7 23.6L16.5 18L26.9 11.1L45 16.7z"/>
+        <path fill="#CBB5C1" d="M34.2 22.5L16 16.9L24.2 5.1L42.4 10.7z"/>
+        <path fill="#E6D9E0" d="M33.3 21.9L15.2 16.3L19.7 1.8L37.8 7.4z"/>
+        <path fill="#CBB5C1" d="M30.7 28.3L12.6 22.7L5.8 36L24 41.6z"/>
+        <path fill="#FFFFFF" d="M32.3 21.9L14.1 16.3L14.1 1.9L32.3 7.5z"/>
+        <path fill="#E6D9E0" d="M30.1 27.4L12 21.8L2.5 31.5L20.6 37.1z"/>
+        <path fill="#FFFFFF" d="M29.8 26.3L11.7 20.7L1 25.2L19.1 30.8z"/>
+        <path fill="#CBB5C1" d="M35.3 22.1L31.2 23.4L26.7 44.2L39.8 40.1z"/>
+        <path fill="#CBB5C1" d="M30.5 26.4L30.5 25.5L30.7 24.7L31.1 23.8L31.5 23.1L32 22.5L32.6 22L33.3 21.8L33.9 21.7L34.5 21.7L36.5 22.4L37.1 22.7L37.5 23.1L37.8 23.7L38 24.5L38.1 25.3L38 26.2L37.8 27L37.5 27.8L37.1 28.6L36.5 29.2L35.9 29.6L35.3 29.9L34.7 30L34.1 29.9L32 29.3L31.5 29L31.1 28.5L30.7 27.9L30.5 27.2z"/>
+        <path fill="#FFFFFF" d="M35.3 22.4L34.7 22.7L34.1 23.1L33.6 23.7L33.1 24.5L32.8 25.3L32.6 26.2L32.5 27L32.6 27.8L32.8 28.6L33.1 29.2L33.6 29.6L34.1 29.9L34.7 30L35.3 29.9L35.9 29.6L36.5 29.2L37.1 28.6L37.5 27.8L37.8 27L38 26.2L38.1 25.3L38 24.5L37.8 23.7L37.5 23.1L37.1 22.7L36.5 22.4L35.9 22.3z"/>
+    </g>
+  </svg>
+  <h1>Recipe Rolodex</h1>
+</header>
+
 <div class="wrap">
 
   <div id="list">
-    <h1>Recipe Rolodex</h1>
-    <p class="sub">Home cooking, written for a phone by the stove. Tap a recipe to cook from it.</p>
-
     <div class="bar">
       <input type="search" id="q" placeholder="Search title or ingredient…" autocomplete="off" aria-label="Search recipes">
       <div class="filters" id="filters"></div>
@@ -114,13 +213,16 @@ ol.steps li::before { content:counter(s); position:absolute; left:0; top:1px; wi
 <script>
 let RECIPES = [];
 const FILTERS = [
-  { id:"main",   label:"Mains",   test:r => r.category === "Main" },
-  { id:"side",   label:"Sides",   test:r => r.category === "Side" },
-  { id:"sauce",  label:"Sauces",  test:r => r.category === "Sauce" },
+  { id:"main",   label:"Mains",   color:"plum",    test:r => r.category === "Main" },
+  { id:"side",   label:"Sides",   color:"teal",    test:r => r.category === "Side" },
+  { id:"sauce",  label:"Sauces",  color:"ochre",  test:r => r.category === "Sauce" },
   { id:"quick",  label:"≤30 min", test:r => mins(r) !== null && mins(r) <= 30 },
   { id:"freeze", label:"Freezes", test:r => r.freezes === "yes" || r.freezes === "partial" },
 ];
+const CATEGORY_COLOR = { Main:"plum", Side:"teal", Sauce:"ochre" };
 const active = new Set();
+// Picking several categories shows all of them, since a recipe has only one. The other filters narrow the list.
+const isCategory = f => !!f.color;
 let wakeLock = null;
 
 function mins(r) {
@@ -133,7 +235,7 @@ function mins(r) {
 }
 function timeLabel(r) {
   const t = mins(r);
-  return t === null ? "time not given" : t + " min";
+  return t === null ? null : t + " min";
 }
 function proteinOf(r) {
   const m = /~?(\d+)\s*g\b/.exec(r.notes || "");
@@ -144,7 +246,7 @@ function proteinTotal(r, k) {
   return r.proteinTotal ? "~" + Math.round(r.proteinTotal * k) + "g in total" : null;
 }
 function freezeLabel(r) {
-  return r.freezes === "yes" ? "freezes" : r.freezes === "partial" ? "freezes in part" : "doesn't freeze";
+  return r.freezes === "yes" ? "freezes" : r.freezes === "partial" ? "freezes in part" : null;
 }
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -152,10 +254,10 @@ function el(tag, cls, text) {
   if (text != null) e.textContent = text;
   return e;
 }
-function badges(r) {
-  const b = el("div", "badges");
-  b.append(el("span", "b cat", r.category), el("span", "b", freezeLabel(r)));
-  return b;
+// "● Main · 35 min · serves 2": the category, then whichever facts are known. Lines break only between facts.
+function fillMeta(box, r, facts) {
+  box.replaceChildren(el("span", "cat " + CATEGORY_COLOR[r.category], r.category));
+  for (const f of facts) if (f) box.append(" ", el("span", null, f));
 }
 
 /* Scaling. Amounts are free text ("1½ cups", "½–1 tsp", "to taste"), so every number in the string is
@@ -236,10 +338,9 @@ function matches(r) {
     const hay = (r.title + " " + JSON.stringify(r.ingredientGroups) + " " + (r.notes || "")).toLowerCase();
     if (!hay.includes(q)) return false;
   }
-  for (const id of active) {
-    const f = FILTERS.find(x => x.id === id);
-    if (f && !f.test(r)) return false;
-  }
+  const on = FILTERS.filter(f => active.has(f.id)), categories = on.filter(isCategory);
+  if (categories.length && !categories.some(f => f.test(r))) return false;
+  if (!on.every(f => isCategory(f) || f.test(r))) return false;
   return true;
 }
 
@@ -247,9 +348,10 @@ function renderFilters() {
   const box = document.getElementById("filters");
   box.innerHTML = "";
   for (const f of FILTERS) {
-    const b = el("button", "f" + (active.has(f.id) ? " on" : ""), f.label);
+    const b = el("button", "f" + (f.color ? " " + f.color : "") + (active.has(f.id) ? " on" : ""), f.label);
     b.setAttribute("aria-pressed", active.has(f.id) ? "true" : "false");
-    b.onclick = () => { active.has(f.id) ? active.delete(f.id) : active.add(f.id); renderFilters(); renderList(); };
+    b.onclick = () => { active.has(f.id) ? active.delete(f.id) : active.add(f.id); renderFilters(); renderList();
+      box.children[FILTERS.indexOf(f)].focus({ preventScroll:true }); };
     box.appendChild(b);
   }
 }
@@ -258,15 +360,20 @@ function renderList() {
   const box = document.getElementById("cards");
   box.innerHTML = "";
   const hits = RECIPES.filter(matches);
-  document.getElementById("count").textContent = hits.length + " of " + RECIPES.length + " recipes";
-  if (!hits.length) { box.appendChild(el("p", "empty", "Nothing matches.")); return; }
+  document.getElementById("count").textContent = (hits.length < RECIPES.length ? hits.length + " of " : "") + RECIPES.length + " recipes";
+  if (!hits.length) {
+    const none = el("div", "empty"), all = el("button", "f", "Show all recipes");
+    all.onclick = () => { active.clear(); document.getElementById("q").value = ""; renderFilters(); renderList(); };
+    none.append(el("p", null, "No recipes match."), all);
+    box.appendChild(none);
+    return;
+  }
   for (const r of hits) {
     const a = el("a", "card");
     a.href = "#" + r.slug;
-    const p = proteinOf(r);
-    a.append(el("h2", null, r.title),
-      el("div", "meta", timeLabel(r) + (p ? " · " + p : "") + (r.servings ? " · serves " + r.servings : "")),
-      badges(r));
+    const meta = el("div", "meta");
+    fillMeta(meta, r, [timeLabel(r), r.servings && "serves " + r.servings, proteinOf(r), freezeLabel(r)]);
+    a.append(el("h2", null, r.title), meta);
     box.appendChild(a);
   }
 }
@@ -274,20 +381,21 @@ function renderList() {
 function renderRecipe(r) {
   const d = document.getElementById("detail");
   d.innerHTML = "";
-  const back = el("button", "back", "← All recipes");
-  back.onclick = () => { history.length > 1 && location.hash ? history.back() : (location.hash = ""); };
-  d.appendChild(back);
-  d.appendChild(el("h2", null, r.title));
+  const back = el("button", "back");
+  back.setAttribute("aria-label", "All recipes");
+  back.title = "All recipes";
+  back.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>';
+  back.onclick = openList;
+  const head = el("div", "band");
+  const titleRow = el("div", "titlerow");
+  titleRow.append(back, el("h2", null, r.title));
+  head.append(titleRow);
+  d.appendChild(head);
 
-  const meta = el("div", "dmeta");
-  d.append(meta, badges(r));
-  if (r.freezeNote) {
-    const n = el("div", "note");
-    n.append(el("b", null, "Freezing. "), document.createTextNode(r.freezeNote));
-    d.appendChild(n);
-  }
+  const meta = el("div", "meta");
+  head.append(meta);
 
-  d.appendChild(el("div", "sec", "Ingredients"));
   const scaleRow = el("div", "scale");
   scaleRow.setAttribute("role", "group");
   scaleRow.setAttribute("aria-label", "Scale the ingredients");
@@ -297,17 +405,19 @@ function renderRecipe(r) {
     scaleRow.appendChild(b);
     return [k, b];
   });
-  d.appendChild(scaleRow);
+  d.append(scaleRow, el("div", "sec", "Ingredients"));
   const amts = [];
   for (const g of r.ingredientGroups) {
-    if (g.label) d.appendChild(el("div", "grp", g.label));
+    const group = el("div", "group");
+    if (g.label) group.appendChild(el("div", "grp", g.label));
     for (const i of g.items) {
       const row = el("div", "ing");
       const amt = el("span", "amt");
       row.append(el("span", null, i.name), amt);
       amts.push([amt, i.amount]);
-      d.appendChild(row);
+      group.appendChild(row);
     }
+    d.appendChild(group);
   }
 
   d.appendChild(el("div", "sec", "Method"));
@@ -317,7 +427,17 @@ function renderRecipe(r) {
   for (const s of r.steps) ol.appendChild(el("li", null, s));
   d.appendChild(ol);
 
-  if (r.notes) { d.appendChild(el("div", "sec", "Notes")); d.appendChild(el("div", "note", r.notes)); }
+  if (r.notes || r.freezeNote) {
+    d.appendChild(el("div", "sec", "Notes"));
+    const note = el("div", "note");
+    if (r.notes) note.appendChild(el("p", null, r.notes));
+    if (r.freezeNote) {
+      const f = el("p");
+      f.append(el("b", null, "Freezing. "), document.createTextNode(r.freezeNote));
+      note.appendChild(f);
+    }
+    d.appendChild(note);
+  }
 
   if (r.sourceUrl) {
     const src = el("div", "src", "Adapted from ");
@@ -329,13 +449,8 @@ function renderRecipe(r) {
   }
 
   function apply(k) {
-    const bits = [timeLabel(r)];
-    if (r.servings) bits.push("serves " + scaleText(r.servings, k));
-    const p = proteinOf(r);
-    if (p) bits.push(p);
-    const total = proteinTotal(r, k);
-    if (total) bits.push(total);
-    meta.textContent = bits.join(" · ");
+    fillMeta(meta, r, [timeLabel(r), r.servings && "serves " + scaleText(r.servings, k), proteinOf(r), proteinTotal(r, k),
+      freezeLabel(r)]);
     for (const [bk, b] of scaleBtns) {
       b.classList.toggle("on", bk === k);
       b.setAttribute("aria-pressed", bk === k ? "true" : "false");
@@ -361,9 +476,26 @@ async function keepAwake(on) {
   } catch (e) { /* not supported or refused; the page works without it */ }
 }
 
+// The arrow on a recipe always opens the list. Going back keeps the list's scroll position, but only lands on
+// the list when the recipe was opened from it, so tapping a card marks the recipe's history entry. A recipe
+// reached any other way, like a shared link, gets a new entry for the list.
+let cardTapped = false;
+document.getElementById("cards").addEventListener("click", e => {
+  cardTapped = !!e.target.closest("a") && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+});
+function openList() {
+  if (history.state && history.state.fromList) { history.back(); return; }
+  history.pushState(null, "", location.pathname + location.search);
+  route();
+  window.scrollTo(0, 0);
+}
+
 function route() {
   const slug = decodeURIComponent(location.hash.slice(1));
   const r = slug && RECIPES.find(x => x.slug === slug);
+  if (r && cardTapped) history.replaceState({ fromList: true }, "");
+  cardTapped = false;
+  document.getElementById("band").hidden = !!r;
   document.getElementById("list").hidden = !!r;
   document.getElementById("detail").hidden = !r;
   if (r) {
