@@ -20,6 +20,7 @@ FIELDS = {
     "prepTime": STR_OR_NULL,
     "cookTime": STR_OR_NULL,
     "servings": STR_OR_NULL,
+    "proteinTotal": (int, type(None)),
     "dietTags": list,
     "ingredientGroups": list,
     "steps": list,
@@ -60,6 +61,8 @@ def check(path, r):
         bad(f"'category' must be one of {sorted(CATEGORIES)}")
     if r["freezes"] not in FREEZES:
         bad(f"'freezes' must be one of {sorted(FREEZES)}")
+    if r["proteinTotal"] is not None and r["proteinTotal"] <= 0:
+        bad("'proteinTotal' must be a positive whole number of grams, or null")
     for t in r["dietTags"]:
         if t not in DIET_TAGS:
             bad(f"unknown diet tag {t!r}")
