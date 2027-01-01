@@ -1,8 +1,8 @@
 {
-  "title": "Edamame + Feta Rice Salad",
+  "title": "Edamame & Feta Rice Salad",
   "category": "Main",
-  "prepTime": null,
-  "cookTime": null,
+  "prepTime": "20 min",
+  "cookTime": "20 min",
   "servings": "2",
   "proteinTotal": 60,
   "dietTags": [
@@ -35,7 +35,7 @@
         },
         {
           "name": "red onion, sliced paper-thin",
-          "amount": "0.3 cups"
+          "amount": "⅓ cup"
         },
         {
           "name": "olive oil",
@@ -63,7 +63,7 @@
         },
         {
           "name": "olives, halved",
-          "amount": "0.3 cups"
+          "amount": "⅓ cup"
         },
         {
           "name": "sunflower seeds",
@@ -71,21 +71,21 @@
         },
         {
           "name": "salt",
-          "amount": "0.8 tsp"
+          "amount": "¾ tsp"
         },
         {
           "name": "black pepper",
-          "amount": "0.3 tsp"
+          "amount": "¼ tsp"
         }
       ]
     }
   ],
   "steps": [
-    "Cook the rice: Rinse 1 cup white rice until the water runs clear. Combine with 1.5 cups water, bring to a boil, cover, and reduce to lowest heat. Cook undisturbed, then fluff onto a sheet pan and spread thin to cool fast.",
+    "Cook the rice: Rinse 1 cup white rice until the water runs clear. Combine with 1½ cups water, bring to a boil, cover, and reduce to lowest heat. Cook undisturbed, then fluff onto a sheet pan and spread thin to cool fast.",
     "Cool the rice: Spread the rice on a tray and leave it uncovered until fully room temperature. Don't skip this — warm rice wilts the herbs and melts the feta.",
-    "Tame the onion: Toss the sliced red onion with 1 tbsp of the lemon juice and a pinch of salt. Let it sit while you work — the acid strips the raw bite.",
+    "Tame the onion: Toss the sliced red onion with 1 tbsp of the lemon juice and ¼ tsp of the salt. Let it sit while you work — the acid strips the raw bite.",
     "Blanch the edamame: Drop the frozen edamame into salted boiling water until tender and bright, then drain and run under cold water to stop the cooking. Drain hard — wet edamame waters down the dressing.",
-    "Make the dressing: Whisk together the olive oil, remaining lemon juice, lemon zest, salt, and black pepper until it thickens slightly.",
+    "Make the dressing: Whisk together the olive oil, remaining lemon juice, lemon zest, remaining salt, and black pepper until it thickens slightly.",
     "Toss the salad: In a large bowl combine the cooled rice, edamame, cucumber, soaked onion, olives, dill, parsley, and mint. Pour over the dressing and toss thoroughly.",
     "Fold in the feta: Add the crumbled feta and fold gently — three or four turns, no more. Scatter sunflower seeds on top. Taste and adjust salt and lemon; feta is salty, so season last."
   ],
